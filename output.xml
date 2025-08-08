@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.12.10 on win32)" generated="2025-07-25T11:16:46.703633" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Suite" source="C:\personal_project_robot\test_suite.robot">
+<kw name="Prepare Test Environment" type="SETUP">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 測試環境準備 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:16:47.026300" elapsed="0.001067"/>
+</kw>
+<kw name="Delete Test Log Records" owner="DataHandler">
+<msg time="2025-07-25T11:16:49.834372" level="INFO">成功連接到 Azure SQL 資料庫。
+準備從資料表 'LOG_DATA' 中刪除日期為 '2025-07-21' 的資料...
+成功刪除 0 筆資料並已提交。
+資料庫連線已關閉。</msg>
+<arg>${TEST_DATE}</arg>
+<doc>刪除 LOG_DATA 表中指定日期的所有測試資料。</doc>
+<status status="PASS" start="2025-07-25T11:16:47.027367" elapsed="2.807005"/>
+</kw>
+<kw name="Insert Ten Log Records" owner="DataHandler">
+<msg time="2025-07-25T11:16:52.620350" level="INFO">成功連接到 Azure SQL 資料庫。
+準備在資料表 'LOG_DATA' 中寫入10筆初始資料...
+  -&gt; 已插入第 1 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 2 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 3 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 4 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 5 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 6 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 7 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 8 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 9 筆記錄 (狀態: 未開始)。
+  -&gt; 已插入第 10 筆記錄 (狀態: 未開始)。
+10筆初始資料已成功提交。
+資料庫連線已關閉。</msg>
+<arg>${TEST_DATE}</arg>
+<doc>在 LOG_DATA 表中插入10筆初始測試資料。
+只寫入 log_date, log_data, status, create_time，ticker_number 為 NULL。</doc>
+<status status="PASS" start="2025-07-25T11:16:49.834372" elapsed="2.785978"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:52.621352" level="INFO">Opening browser 'Chrome' to base url 'http://127.0.0.1:5000'.</msg>
+<arg>${APP_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-07-25T11:16:52.621352" elapsed="2.628781"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>5s</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2025-07-25T11:16:55.250133" elapsed="0.002000"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:16:47.026300" elapsed="8.225833"/>
+</kw>
+<test id="s1-t1" name="驗證儀表板日誌功能" line="18">
+<kw name="Verify Initial Page Load And Data">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=logs-table-body</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:16:55.254135" elapsed="1.934499"/>
+</kw>
+<kw name="Table Body Should Contain Rows">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.196150" level="INFO">${row_count} = 5</msg>
+<var>${row_count}</var>
+<arg>xpath=//tbody[@id='logs-table-body']/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.189664" elapsed="0.006486"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-25T11:16:57.197159" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${row_count}</arg>
+<arg>${expected_rows}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.197159" elapsed="0.000000"/>
+</kw>
+<arg>5</arg>
+<status status="PASS" start="2025-07-25T11:16:57.188634" elapsed="0.008525"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.211530" level="INFO">${pagination_text} = 第 1 頁，共 7 頁 (總計 34 筆)</msg>
+<var>${pagination_text}</var>
+<arg>xpath=//div[@id='pagination-controls']/span</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.197159" elapsed="0.014371"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${pagination_text}</arg>
+<arg>第 1 頁，共 7 頁 (總計 34 筆)</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.211530" elapsed="0.000000"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.224089" level="INFO">Element 'xpath=//tbody[@id='logs-table-body']/tr[1]' contains text '這是第 1 筆'.</msg>
+<arg>xpath=//tbody[@id='logs-table-body']/tr[1]</arg>
+<arg>這是第 1 筆</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.211530" elapsed="0.012559"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.234346" level="INFO">Element 'xpath=//tbody[@id='logs-table-body']/tr[1]' contains text '未開始'.</msg>
+<arg>xpath=//tbody[@id='logs-table-body']/tr[1]</arg>
+<arg>${FIRST_STATUS}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.224089" elapsed="0.010257"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:16:55.254135" elapsed="1.980211"/>
+</kw>
+<kw name="Verify Pagination Works Correctly">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 驗證分頁功能 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.234346" elapsed="0.001029"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.235375" level="INFO">Clicking element 'xpath=//button[text()='下一頁']'.</msg>
+<arg>xpath=//button[text()='下一頁']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.235375" elapsed="0.049734"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//tbody[@id='logs-table-body']/tr[1]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.286109" elapsed="0.005699"/>
+</kw>
+<kw name="Table Body Should Contain Rows">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.303872" level="INFO">${row_count} = 5</msg>
+<var>${row_count}</var>
+<arg>xpath=//tbody[@id='logs-table-body']/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.291808" elapsed="0.012064"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-25T11:16:57.303872" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${row_count}</arg>
+<arg>${expected_rows}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.303872" elapsed="0.000000"/>
+</kw>
+<arg>5</arg>
+<status status="PASS" start="2025-07-25T11:16:57.291808" elapsed="0.012064"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.316416" level="INFO">${pagination_text} = 第 2 頁，共 7 頁 (總計 34 筆)</msg>
+<var>${pagination_text}</var>
+<arg>xpath=//div[@id='pagination-controls']/span</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.303872" elapsed="0.012544"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${pagination_text}</arg>
+<arg>第 2 頁，共 7 頁 (總計 34 筆)</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.316416" elapsed="0.000000"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.316416" level="INFO">Clicking element 'xpath=//button[text()='上一頁']'.</msg>
+<arg>xpath=//button[text()='上一頁']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.316416" elapsed="0.040837"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//tbody[@id='logs-table-body']/tr[1]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.357253" elapsed="0.009828"/>
+</kw>
+<kw name="Table Body Should Contain Rows">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.372101" level="INFO">${row_count} = 5</msg>
+<var>${row_count}</var>
+<arg>xpath=//tbody[@id='logs-table-body']/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.367587" elapsed="0.004514"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-25T11:16:57.372101" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${row_count}</arg>
+<arg>${expected_rows}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.372101" elapsed="0.000000"/>
+</kw>
+<arg>5</arg>
+<status status="PASS" start="2025-07-25T11:16:57.367587" elapsed="0.005535"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:16:57.234346" elapsed="0.138776"/>
+</kw>
+<kw name="Verify Updating A Log Status">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 驗證建立單號與更新狀態 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.373122" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-25T11:16:57.373122" level="INFO">${row_locator} = xpath=//tbody/tr[1]</msg>
+<var>${row_locator}</var>
+<arg>xpath=//tbody/tr[1]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.373122" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.373122" elapsed="0.011757"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.384879" level="INFO">Typing text '20250721001' into text field 'xpath=//tbody/tr[1]//td[4]/input'.</msg>
+<arg>${row_locator}//td[4]/input</arg>
+<arg>${FIRST_TICKET}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.384879" elapsed="0.079322"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.464201" level="INFO">Selecting options from selection list 'xpath=//tbody/tr[1]//select' by value 進行中.</msg>
+<arg>${row_locator}//select</arg>
+<arg>進行中</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.464201" elapsed="0.049431"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:57.513632" level="INFO">Clicking element 'xpath=//tbody/tr[1]//button[text()='更新']'.</msg>
+<arg>${row_locator}//button[text()='更新']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.513632" elapsed="0.079213"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[@id='notification' and contains(text(), '更新成功')]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:16:57.592845" elapsed="1.008726"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row_locator}//button[text()='更新']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:16:58.601571" elapsed="0.760187"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:16:59.375264" level="INFO">${status_display} = ⏳ 進行中</msg>
+<var>${status_display}</var>
+<arg>${row_locator}/td[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:16:59.361758" elapsed="0.013506"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${status_display}</arg>
+<arg>進行中</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-07-25T11:16:59.375264" elapsed="0.000000"/>
+</kw>
+<kw name="Get Log Details By Ticket Number" owner="DataHandler">
+<msg time="2025-07-25T11:17:01.345105" level="INFO">成功連接到 Azure SQL 資料庫。
+正在查詢 ticket_number 為 '20250721001' 的日誌詳細資訊...
+查詢結果: {'log_id': 212, 'status': '進行中', 'ticket_number': '20250721001'}
+資料庫連線已關閉。</msg>
+<msg time="2025-07-25T11:17:01.346104" level="INFO">${log_details} = {'log_id': 212, 'status': '進行中', 'ticket_number': '20250721001'}</msg>
+<var>${log_details}</var>
+<arg>${FIRST_TICKET}</arg>
+<doc>根據 ticket_number 查詢單筆 log 的詳細資訊 (狀態等)。</doc>
+<status status="PASS" start="2025-07-25T11:16:59.375264" elapsed="1.970840"/>
+</kw>
+<kw name="Log Details Should Exist" owner="DataHandler">
+<msg time="2025-07-25T11:17:01.347106" level="INFO">驗證成功：日誌詳細資訊存在 -&gt; {'log_id': 212, 'status': '進行中', 'ticket_number': '20250721001'}</msg>
+<arg>${log_details}</arg>
+<doc>驗證傳入的 log_details 物件不是 None。</doc>
+<status status="PASS" start="2025-07-25T11:17:01.346104" elapsed="0.001002"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${log_details['status']}</arg>
+<arg>進行中</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.347106" elapsed="0.001529"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>資料庫驗證成功：${FIRST_TICKET} 的狀態已更新為 "進行中"。</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.348635" elapsed="0.001543"/>
+</kw>
+<doc>這個關鍵字現在的名稱已改為驗證"建立"與更新，以符合新的測試流程。</doc>
+<status status="PASS" start="2025-07-25T11:16:57.373122" elapsed="3.977056"/>
+</kw>
+<kw name="Verify Filtering By Ticket Number">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 驗證篩選功能 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.351177" elapsed="0.001011"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.353177" level="INFO">Typing text '20250721001' into text field 'id=filter-ticket'.</msg>
+<arg>id=filter-ticket</arg>
+<arg>${FIRST_TICKET}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.352188" elapsed="0.056591"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.409799" level="INFO">Clicking button 'id=filter-search-btn'.</msg>
+<arg>id=filter-search-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.408779" elapsed="0.047118"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//tbody/tr[1]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.455897" elapsed="0.004897"/>
+</kw>
+<kw name="Table Body Should Contain Rows">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.470351" level="INFO">${row_count} = 1</msg>
+<var>${row_count}</var>
+<arg>xpath=//tbody[@id='logs-table-body']/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.461816" elapsed="0.008535"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-25T11:17:01.471820" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${row_count}</arg>
+<arg>${expected_rows}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.470351" elapsed="0.001469"/>
+</kw>
+<arg>1</arg>
+<status status="PASS" start="2025-07-25T11:17:01.461816" elapsed="0.010004"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.482457" level="INFO">Element 'xpath=//tbody/tr[1]' contains text '20250721001'.</msg>
+<arg>xpath=//tbody/tr[1]</arg>
+<arg>${FIRST_TICKET}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.471820" elapsed="0.010637"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.482457" level="INFO">Clicking button 'id=filter-clear-btn'.</msg>
+<arg>id=filter-clear-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.482457" elapsed="0.056308"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//tbody[@id='logs-table-body']/tr[5]</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.538765" elapsed="0.008484"/>
+</kw>
+<kw name="Table Body Should Contain Rows">
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.553137" level="INFO">${row_count} = 5</msg>
+<var>${row_count}</var>
+<arg>xpath=//tbody[@id='logs-table-body']/tr</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.547249" elapsed="0.005888"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-07-25T11:17:01.553137" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${row_count}</arg>
+<arg>${expected_rows}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.553137" elapsed="0.000000"/>
+</kw>
+<arg>5</arg>
+<status status="PASS" start="2025-07-25T11:17:01.547249" elapsed="0.005888"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:17:01.351177" elapsed="0.201960"/>
+</kw>
+<kw name="Verify Updating Status To Completed">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 驗證更新狀態至已完成 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.554172" elapsed="0.001081"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-07-25T11:17:01.555253" level="INFO">${row_locator} = xpath=//tbody/tr[td[contains(text(), '20250721001')]]</msg>
+<var>${row_locator}</var>
+<arg>xpath=//tbody/tr[td[contains(text(), '${FIRST_TICKET}')]]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.555253" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${row_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.555253" elapsed="0.013349"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.568602" level="INFO">Selecting options from selection list 'xpath=//tbody/tr[td[contains(text(), '20250721001')]]//select' by value 已完成.</msg>
+<arg>${row_locator}//select</arg>
+<arg>已完成</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.568602" elapsed="0.046093"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:01.615700" level="INFO">Clicking element 'xpath=//tbody/tr[td[contains(text(), '20250721001')]]//button[text()='更新']'.</msg>
+<arg>${row_locator}//button[text()='更新']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.615700" elapsed="0.037786"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//div[@id='notification' and contains(text(), '更新成功')]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:01.653486" elapsed="1.132948"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-07-25T11:17:05.787055" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-07-25T11:17:02.786434" elapsed="3.000621"/>
+</kw>
+<kw name="Element Should Not Be Visible" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:10.829804" level="INFO">Element 'xpath=//tbody/tr[td[contains(text(), '20250721001')]]//button[text()='更新']' did not exist.</msg>
+<arg>${row_locator}//button[text()='更新']</arg>
+<doc>Verifies that the element identified by ``locator`` is NOT visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:05.787590" elapsed="5.042214"/>
+</kw>
+<kw name="Element Should Not Be Visible" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:15.882756" level="INFO">Element 'xpath=//tbody/tr[td[contains(text(), '20250721001')]]//select' did not exist.</msg>
+<arg>${row_locator}//select</arg>
+<doc>Verifies that the element identified by ``locator`` is NOT visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:10.830833" elapsed="5.051923"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>UI 驗證成功：更新按鈕與狀態選單已消失。</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:15.882756" elapsed="0.000000"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:15.933104" level="INFO">Element 'xpath=//tbody/tr[td[contains(text(), '20250721001')]]/td[1]' contains text '已完成'.</msg>
+<arg>${row_locator}/td[1]</arg>
+<arg>已完成</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-07-25T11:17:15.884263" elapsed="0.048841"/>
+</kw>
+<kw name="Get Log Details By Ticket Number" owner="DataHandler">
+<msg time="2025-07-25T11:17:16.887934" level="INFO">成功連接到 Azure SQL 資料庫。
+正在查詢 ticket_number 為 '20250721001' 的日誌詳細資訊...
+查詢結果: {'log_id': 212, 'status': '已完成', 'ticket_number': '20250721001'}
+資料庫連線已關閉。</msg>
+<msg time="2025-07-25T11:17:16.888934" level="INFO">${log_details} = {'log_id': 212, 'status': '已完成', 'ticket_number': '20250721001'}</msg>
+<var>${log_details}</var>
+<arg>${FIRST_TICKET}</arg>
+<doc>根據 ticket_number 查詢單筆 log 的詳細資訊 (狀態等)。</doc>
+<status status="PASS" start="2025-07-25T11:17:15.933104" elapsed="0.955830"/>
+</kw>
+<kw name="Log Details Should Exist" owner="DataHandler">
+<msg time="2025-07-25T11:17:16.889943" level="INFO">驗證成功：日誌詳細資訊存在 -&gt; {'log_id': 212, 'status': '已完成', 'ticket_number': '20250721001'}</msg>
+<arg>${log_details}</arg>
+<doc>驗證傳入的 log_details 物件不是 None。</doc>
+<status status="PASS" start="2025-07-25T11:17:16.888934" elapsed="0.001009"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${log_details['status']}</arg>
+<arg>已完成</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-07-25T11:17:16.889943" elapsed="0.001512"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>資料庫驗證成功：${FIRST_TICKET} 的狀態已更新為 "已完成"。</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:16.891455" elapsed="0.001523"/>
+</kw>
+<doc>這個關鍵字驗證了將狀態更新為 "已完成"，並檢查更新按鈕是否消失。</doc>
+<status status="PASS" start="2025-07-25T11:17:01.554172" elapsed="15.338806"/>
+</kw>
+<doc>執行一系列的 UI 測試，包括驗證資料載入、分頁、篩選和更新。</doc>
+<tag>dashboard</tag>
+<tag>ui</tag>
+<status status="PASS" start="2025-07-25T11:16:55.252133" elapsed="21.640845"/>
+</test>
+<test id="s1-t2" name="驗證 IT 知識庫問答功能" line="28">
+<kw name="Switch To QA Tab">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 切換至 IT 知識庫問答頁籤 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:16.899545" elapsed="0.001503"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:16.901048" level="INFO">Clicking element 'id=tab-btn-qa'.</msg>
+<arg>id=tab-btn-qa</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:16.901048" elapsed="0.147549"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=tab-content-qa</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:17.049596" elapsed="0.022710"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:17.094461" level="INFO">Element 'id=qa-form' is displayed.</msg>
+<arg>id=qa-form</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:17.072812" elapsed="0.021649"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:17:16.899545" elapsed="0.194916"/>
+</kw>
+<kw name="Test Internal Knowledge Base Question">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 測試內部知識庫問題 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:17.094973" elapsed="0.000000"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:17.095994" level="INFO">Typing text '密碼設定有什麼規則？' into text field 'id=it-question-input'.</msg>
+<arg>id=it-question-input</arg>
+<arg>密碼設定有什麼規則？</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:17.095994" elapsed="0.080809"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:17.177805" level="INFO">Clicking button 'id=qa-submit-btn'.</msg>
+<arg>id=qa-submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:17.176803" elapsed="0.085422"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>id=qa-loader</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:17.262225" elapsed="4.219353"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>密碼長度至少需 12 個字元</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-25T11:17:21.482453" elapsed="0.030296"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:21.556787" level="INFO">Element 'id=qa-answer-output' contains text '必須包含英文大寫、小寫、數字和特殊符號'.</msg>
+<arg>id=qa-answer-output</arg>
+<arg>必須包含英文大寫、小寫、數字和特殊符號</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-07-25T11:17:21.513744" elapsed="0.043043"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:17:17.094973" elapsed="4.461814"/>
+</kw>
+<kw name="Test General IT Question">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 測試外部 IT 知識庫問題 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:21.558666" elapsed="0.001054"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:21.560795" level="INFO">Typing text 'CHROME如何清CACHE' into text field 'id=it-question-input'.</msg>
+<arg>id=it-question-input</arg>
+<arg>CHROME如何清CACHE</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:21.559720" elapsed="0.180610"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:21.741336" level="INFO">Clicking button 'id=qa-submit-btn'.</msg>
+<arg>id=qa-submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:21.740330" elapsed="0.182404"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>id=qa-loader</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:21.922734" elapsed="6.352397"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>清除瀏覽資料</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-25T11:17:28.275644" elapsed="0.028255"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:28.338589" level="INFO">Element 'id=qa-answer-output' contains text '時間範圍'.</msg>
+<arg>id=qa-answer-output</arg>
+<arg>時間範圍</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-07-25T11:17:28.303899" elapsed="0.034690"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:17:21.557828" elapsed="6.781535"/>
+</kw>
+<kw name="Test Non IT Question">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 測試非 IT 相關問題 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:28.339363" elapsed="0.001227"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:28.341578" level="INFO">Typing text '最近有什麼好看的電影' into text field 'id=it-question-input'.</msg>
+<arg>id=it-question-input</arg>
+<arg>最近有什麼好看的電影</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:28.340590" elapsed="0.173301"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:28.514435" level="INFO">Clicking button 'id=qa-submit-btn'.</msg>
+<arg>id=qa-submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-07-25T11:17:28.513891" elapsed="0.168291"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>id=qa-loader</arg>
+<arg>timeout=20s</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2025-07-25T11:17:28.682182" elapsed="1.662418"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>抱歉</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-07-25T11:17:30.345118" elapsed="0.024213"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-07-25T11:17:30.400222" level="INFO">Element 'id=qa-answer-output' contains text '抱歉，我只回答 IT 技術相關的問題。'.</msg>
+<arg>id=qa-answer-output</arg>
+<arg>抱歉，我只回答 IT 技術相關的問題。</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-07-25T11:17:30.369331" elapsed="0.030891"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:17:28.339363" elapsed="2.060859"/>
+</kw>
+<doc>測試知識庫問答功能，包括內部知識庫、外部知識庫和非 IT 問題。</doc>
+<tag>ai</tag>
+<tag>qa</tag>
+<status status="PASS" start="2025-07-25T11:17:16.895523" elapsed="13.505700"/>
+</test>
+<kw name="Cleanup Test Environment" type="TEARDOWN">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n--- 測試環境清理 ---</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-07-25T11:17:30.405754" elapsed="0.000000"/>
+</kw>
+<kw name="Delete Test Log Records" owner="DataHandler">
+<msg time="2025-07-25T11:17:31.367144" level="INFO">成功連接到 Azure SQL 資料庫。
+準備從資料表 'LOG_DATA' 中刪除日期為 '2025-07-21' 的資料...
+成功刪除 10 筆資料並已提交。
+資料庫連線已關閉。</msg>
+<arg>${TEST_DATE}</arg>
+<doc>刪除 LOG_DATA 表中指定日期的所有測試資料。</doc>
+<status status="PASS" start="2025-07-25T11:17:30.406925" elapsed="0.960219"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-07-25T11:17:31.367144" elapsed="2.220343"/>
+</kw>
+<status status="PASS" start="2025-07-25T11:17:30.404716" elapsed="3.182771"/>
+</kw>
+<doc>測試 IT 智慧儀表板的前端功能，並與後端資料庫進行驗證。</doc>
+<status status="PASS" start="2025-07-25T11:16:46.704144" elapsed="46.883343"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">ai</stat>
+<stat pass="1" fail="0" skip="0">dashboard</stat>
+<stat pass="1" fail="0" skip="0">qa</stat>
+<stat pass="1" fail="0" skip="0">ui</stat>
+</tag>
+<suite>
+<stat name="Test Suite" id="s1" pass="2" fail="0" skip="0">Test Suite</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
